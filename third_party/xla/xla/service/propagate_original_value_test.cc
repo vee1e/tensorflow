@@ -99,8 +99,8 @@ TEST_F(PropagateOriginalValueTest, CallInlinerMultipleCallSites) {
 
   ENTRY main () -> f32[] {
     lhs = f32[] constant(42)
-    call.1 = f32[] call(f32[] lhs), to_apply=incr, origin={{"call.1"}}
-    call.2 = f32[] call(f32[] lhs), to_apply=incr, origin={{"call.2"}}
+    call.1 = f32[] call(f32[] lhs), to_apply=incr, origin={{"call.1"},["call.1"]}
+    call.2 = f32[] call(f32[] lhs), to_apply=incr, origin={{"call.2"},["call.2"]}
     ROOT add = f32[] add(f32[] call.1, f32[] call.2)
   })";
 
