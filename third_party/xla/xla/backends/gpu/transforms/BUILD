@@ -101,12 +101,15 @@ xla_cc_test(
 )
 
 cc_library(
-    name = "conv_operand_canonicalizer",
-    srcs = ["conv_operand_canonicalizer.cc"],
-    hdrs = ["conv_operand_canonicalizer.h"],
+    name = "conv_canonicalizer",
+    srcs = ["conv_canonicalizer.cc"],
+    hdrs = ["conv_canonicalizer.h"],
     deps = [
         "//xla:literal",
+        "//xla:literal_util",
         "//xla:shape_util",
+        "//xla:util",
+        "//xla:window_util",
         "//xla/hlo/ir:hlo",
         "//xla/hlo/pass:hlo_pass",
         "@com_google_absl//absl/container:flat_hash_set",
@@ -118,10 +121,10 @@ cc_library(
 )
 
 xla_cc_test(
-    name = "conv_operand_canonicalizer_test",
-    srcs = ["conv_operand_canonicalizer_test.cc"],
+    name = "conv_canonicalizer_test",
+    srcs = ["conv_canonicalizer_test.cc"],
     deps = [
-        ":conv_operand_canonicalizer",
+        ":conv_canonicalizer",
         "//xla/hlo/testlib:filecheck",
         "//xla/hlo/testlib:hlo_hardware_independent_test_base",
         "@com_google_googletest//:gtest_main",
